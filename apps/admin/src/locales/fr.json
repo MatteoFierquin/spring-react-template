@@ -1,0 +1,56 @@
+{
+  "admin": { "title": "Administration", "notFound": "Page introuvable." },
+  "common": {
+    "loading": "Chargement…",
+    "search": "Rechercher…",
+    "all": "Tous",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "back": "Retour",
+    "yes": "Oui",
+    "no": "Non",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {{page}} sur {{total}}",
+    "empty": "Aucun résultat."
+  },
+  "auth": {
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "email": "Email",
+    "password": "Mot de passe",
+    "twoFactorTitle": "Vérification en deux étapes",
+    "twoFactorCode": "Code à 6 chiffres ou code de récupération",
+    "verify": "Vérifier"
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "name": "Nom",
+    "email": "Email",
+    "roles": "Rôles",
+    "verified": "Email vérifié",
+    "twoFactor": "2FA",
+    "createdAt": "Inscrit le",
+    "sessions": "Appareils connectés",
+    "noSessions": "Aucune session active.",
+    "revokeSessions": "Déconnecter tous les appareils",
+    "deleteConfirm": "Supprimer définitivement {{name}} et toutes ses données ?",
+    "rolesSaved": "Rôles enregistrés.",
+    "history": "Historique"
+  },
+  "notes": {
+    "title": "Notes",
+    "noteTitle": "Titre",
+    "owner": "Propriétaire",
+    "updatedAt": "Modifiée le"
+  },
+  "audit": {
+    "title": "Journal d'audit",
+    "entityType": "Type",
+    "entity": "Entité",
+    "change": "Changement",
+    "author": "Auteur",
+    "date": "Date",
+    "changed": "Champs modifiés"
+  }
+}

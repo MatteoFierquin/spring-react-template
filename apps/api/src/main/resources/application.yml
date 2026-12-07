@@ -1,0 +1,134 @@
+spring:
+  application:
+    name: api
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/app}
+    username: ${DB_USER:app}
+    password: ${DB_PASSWORD:secret}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  docker:
+    compose:
+      enabled: false
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:false}
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=10000,expireAfterWrite=10m
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    # Emails go through retried jobs: an SMTP outage must not mark the API unhealthy (and fail a deploy).
+    mail:
+      enabled: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: false
+  override-with-generic-response: false
+  writer-with-order-by-keys: true
+  default-produces-media-type: application/json
+
+app:
+  name: ${APP_NAME:Template}
+  web-url: ${APP_WEB_URL:http://localhost:5173}
+  mail:
+    from: ${MAIL_FROM:Template <no-reply@localhost>}
+  cors-allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:}
+  # base64 of 32 random bytes: openssl rand -base64 32
+  encryption-key: ${APP_ENCRYPTION_KEY}
+  auth:
+    access-token-ttl: 60m
+    refresh-token-ttl: 30d
+    # session-max-lifetime: 180d
+    refresh-reuse-grace: 10s
+    access-token-cache-ttl: 30s
+    challenge-ttl: 5m
+    password-reset-ttl: 60m
+    email-verification-ttl: 48h
+    refresh-cookie:
+      name: refresh_token
+      path: /api/v1/auth
+      secure: ${APP_COOKIE_SECURE:true}
+  rate-limit:
+    enabled: true
+    policies:
+      login:
+        per-ip: { capacity: 30, period: 1m }
+        per-key: { capacity: 5, period: 1m }
+      two-factor:
+        per-ip: { capacity: 30, period: 1m }
+        per-key: { capacity: 5, period: 1m }
+      register:
+        per-ip: { capacity: 10, period: 1h }
+        per-key: { capacity: 3, period: 1h }
+      password-forgot:
+        per-ip: { capacity: 10, period: 1h }
+        per-key: { capacity: 3, period: 1h }
+      refresh:
+        per-ip: { capacity: 120, period: 1m }
+        per-key: { capacity: 20, period: 1m }
+  storage:
+    endpoint: ${S3_ENDPOINT:}
+    public-endpoint: ${S3_PUBLIC_ENDPOINT:}
+    region: ${S3_REGION:us-east-1}
+    bucket: ${S3_BUCKET:app}
+    path-style: ${S3_PATH_STYLE:true}
+    access-key: ${S3_ACCESS_KEY:}
+    secret-key: ${S3_SECRET_KEY:}
+    upload-url-ttl: 15m
+    download-url-ttl: 60m
+  media:
+    pending-ttl: 24h
+  push:
+    enabled: true
+    expo-url: https://exp.host
+    access-token: ${EXPO_ACCESS_TOKEN:}
+  jobs:
+    mode: jobrunr # or "sync" (tests): run jobs inline after commit
+  scheduling:
+    enabled: true
+
+jobrunr:
+  background-job-server:
+    enabled: true
+  dashboard:
+    enabled: false

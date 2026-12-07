@@ -1,0 +1,3 @@
+[install]
+# Hoisted node_modules: what Metro (React Native) and Vite resolve most reliably in a monorepo.
+linker = "hoisted"

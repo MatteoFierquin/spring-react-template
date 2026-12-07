@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@app/ui/tokens.css";
+
+/* Shared components live in packages/ui: let Tailwind see their classes. */
+@source "../../../packages/ui/src";
+
+@custom-variant dark (&:is(.dark *));

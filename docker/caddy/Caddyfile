@@ -1,0 +1,32 @@
+# Edge proxy: HTTPS (Let's Encrypt, automatic) for both domains.
+# /api goes to the API on the same origin as the page, which the refresh cookie needs
+# (SameSite=Strict, Path=/api/v1/auth). The mobile app uses https://{$WEB_DOMAIN}.
+{
+	email {$ACME_EMAIL}
+}
+
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# Actuator stays internal (healthchecks run inside the containers).
+	respond /actuator/* 404
+	reverse_proxy /api/* api:8080
+}
+
+{$WEB_DOMAIN} {
+	import common
+	header X-Frame-Options DENY
+	reverse_proxy web:80
+}
+
+{$ADMIN_DOMAIN} {
+	import common
+	header X-Frame-Options DENY
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy admin:80
+}

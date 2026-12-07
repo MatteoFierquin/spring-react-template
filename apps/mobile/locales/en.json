@@ -1,0 +1,56 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "retry": "Retry",
+    "loading": "Loading…",
+    "back": "Back"
+  },
+  "auth": {
+    "login": "Sign in",
+    "register": "Create an account",
+    "logout": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "forgotPassword": "Forgot your password?",
+    "noAccount": "No account yet? Create one",
+    "haveAccount": "Already have an account? Sign in",
+    "forgotTitle": "Forgot password",
+    "forgotHelp": "Enter your email: we will send you a link to choose a new password.",
+    "forgotSend": "Send the link",
+    "forgotSent": "If an account exists for this address, an email is on its way.",
+    "twoFactorTitle": "Verification",
+    "twoFactorHelp": "Enter the 6-digit code from your authenticator app.",
+    "twoFactorCode": "Code",
+    "useRecoveryCode": "Use a recovery code",
+    "useTotpCode": "Use the app code",
+    "recoveryCode": "Recovery code",
+    "verify": "Verify"
+  },
+  "notes": {
+    "title": "My notes",
+    "new": "New note",
+    "empty": "No notes yet.",
+    "search": "Search",
+    "fieldTitle": "Title",
+    "fieldContent": "Content",
+    "cover": "Cover image",
+    "addCover": "Add an image",
+    "changeCover": "Change image",
+    "removeCover": "Remove image",
+    "uploading": "Uploading image…",
+    "deleteConfirm": "Delete this note?",
+    "loadError": "Could not load notes."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "devices": "Signed-in devices",
+    "thisDevice": "This device",
+    "signOutDevice": "Sign out",
+    "signOutOthers": "Sign out other devices",
+    "lastUsed": "Last active: {{date}}"
+  }
+}

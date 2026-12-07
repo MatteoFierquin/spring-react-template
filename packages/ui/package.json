@@ -1,0 +1,28 @@
+{
+  "name": "@app/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./*": "./src/*.tsx",
+    "./utils": "./src/utils.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@radix-ui/react-label": "2.1.19",
+    "@radix-ui/react-slot": "1.5.2",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.88.0",
+    "tailwind-merge": "3.7.3"
+  },
+  "peerDependencies": { "react": "^19" },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "react": "19.3.0",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@app/auth-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "axios": "^1",
+    "@tanstack/react-query": "^5"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "axios": "1.22.0",
+    "typescript": "6.0.3",
+    "@tanstack/react-query": "5.108.6"
+  },
+  "dependencies": {
+    "@app/api-client": "workspace:*",
+    "zustand": "5.1.0"
+  }
+}

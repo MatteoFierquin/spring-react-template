@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "apps/web/src/**",
+      "apps/admin/src/**",
+      "apps/mobile/**",
+      "packages/*/src/**",
+      "!**/generated",
+      "!**/routeTree.gen.ts",
+      "!apps/mobile/android",
+      "!apps/mobile/ios",
+      "!**/*.css"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": { "quoteStyle": "double", "semicolons": "asNeeded", "trailingCommas": "all" }
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": { "noExplicitAny": "warn" },
+      "style": { "noNonNullAssertion": "off" },
+      "a11y": { "noAutofocus": "off", "useButtonType": "off", "noLabelWithoutControl": "off" }
+    }
+  }
+}

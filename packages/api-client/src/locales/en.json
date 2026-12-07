@@ -1,0 +1,71 @@
+{
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server. Check your connection.",
+    "validation": { "failed": "Some fields are invalid." },
+    "request": {
+      "error": "Invalid request.",
+      "malformed": "Invalid request.",
+      "method_not_allowed": "Action not allowed.",
+      "unsupported_media_type": "Unsupported format."
+    },
+    "resource": { "not_found": "Not found.", "conflict": "Conflicts with the current state." },
+    "server": { "error": "Server error. Please try again later." },
+    "auth": {
+      "unauthenticated": "Please sign in.",
+      "forbidden": "You do not have access to this resource.",
+      "invalid_credentials": "Wrong email or password.",
+      "token_invalid": "Your session expired. Please sign in again.",
+      "refresh_invalid": "Your session expired. Please sign in again.",
+      "refresh_reused": "Your session was closed for security reasons. Please sign in again.",
+      "session_expired": "Your session expired. Please sign in again.",
+      "session_not_found": "This device is no longer signed in.",
+      "challenge_invalid": "Verification expired. Please sign in again.",
+      "two_factor_code_invalid": "Wrong code.",
+      "two_factor_already_enabled": "Two-factor authentication is already on.",
+      "two_factor_not_pending": "Start by enabling two-factor authentication.",
+      "two_factor_not_enabled": "Two-factor authentication is off.",
+      "invalid_password": "Wrong password.",
+      "reset_token_invalid": "This reset link is invalid or has expired.",
+      "verification_token_invalid": "This verification link is invalid or has expired.",
+      "email_already_verified": "Your email is already verified.",
+      "too_many_attempts": "Too many attempts. Try again in a few minutes."
+    },
+    "user": {
+      "not_found": "User not found.",
+      "last_admin": "Not possible: this is the last administrator."
+    },
+    "media": {
+      "not_found": "File not found.",
+      "unknown_owner_type": "Unknown owner type.",
+      "unknown_collection": "Unknown collection.",
+      "type_not_accepted": "This file type is not accepted.",
+      "too_large": "File too large.",
+      "upload_missing": "The file was not uploaded.",
+      "upload_mismatch": "The uploaded file does not match."
+    },
+    "note": { "not_found": "Note not found." }
+  },
+  "validation": {
+    "invalid": "Invalid value.",
+    "not_blank": "This field is required.",
+    "not_null": "This field is required.",
+    "not_empty": "This field is required.",
+    "email": "Invalid email address.",
+    "size": "Invalid length.",
+    "pattern": "Invalid format.",
+    "min": "Value too small.",
+    "max": "Value too large.",
+    "positive": "Must be positive.",
+    "range": "Out of range.",
+    "taken": "Already taken.",
+    "not_allowed": "Value not allowed.",
+    "type_mismatch": "Invalid value type.",
+    "media": {
+      "type_not_accepted": "This file type is not accepted.",
+      "too_large": "File too large.",
+      "unknown_owner_type": "Unknown owner type.",
+      "unknown_collection": "Unknown collection."
+    }
+  }
+}

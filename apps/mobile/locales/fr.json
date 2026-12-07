@@ -1,0 +1,56 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "retry": "Réessayer",
+    "loading": "Chargement…",
+    "back": "Retour"
+  },
+  "auth": {
+    "login": "Se connecter",
+    "register": "Créer un compte",
+    "logout": "Se déconnecter",
+    "email": "Email",
+    "password": "Mot de passe",
+    "name": "Nom",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Pas encore de compte ? Créer un compte",
+    "haveAccount": "Déjà un compte ? Se connecter",
+    "forgotTitle": "Mot de passe oublié",
+    "forgotHelp": "Saisissez votre email : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "forgotSend": "Envoyer le lien",
+    "forgotSent": "Si un compte existe pour cette adresse, un email vient d'être envoyé.",
+    "twoFactorTitle": "Vérification",
+    "twoFactorHelp": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "twoFactorCode": "Code",
+    "useRecoveryCode": "Utiliser un code de récupération",
+    "useTotpCode": "Utiliser le code de l'application",
+    "recoveryCode": "Code de récupération",
+    "verify": "Vérifier"
+  },
+  "notes": {
+    "title": "Mes notes",
+    "new": "Nouvelle note",
+    "empty": "Aucune note pour l'instant.",
+    "search": "Rechercher",
+    "fieldTitle": "Titre",
+    "fieldContent": "Contenu",
+    "cover": "Image de couverture",
+    "addCover": "Ajouter une image",
+    "changeCover": "Changer l'image",
+    "removeCover": "Retirer l'image",
+    "uploading": "Envoi de l'image…",
+    "deleteConfirm": "Supprimer cette note ?",
+    "loadError": "Impossible de charger les notes."
+  },
+  "settings": {
+    "title": "Réglages",
+    "language": "Langue",
+    "devices": "Appareils connectés",
+    "thisDevice": "Cet appareil",
+    "signOutDevice": "Déconnecter",
+    "signOutOthers": "Déconnecter les autres appareils",
+    "lastUsed": "Dernière activité : {{date}}"
+  }
+}

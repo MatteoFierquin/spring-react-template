@@ -1,0 +1,51 @@
+{
+  "admin": { "title": "Admin", "notFound": "Page not found." },
+  "common": {
+    "loading": "Loading…",
+    "search": "Search…",
+    "all": "All",
+    "save": "Save",
+    "delete": "Delete",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}",
+    "empty": "No results."
+  },
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "twoFactorTitle": "Two-step verification",
+    "twoFactorCode": "6-digit code or recovery code",
+    "verify": "Verify"
+  },
+  "users": {
+    "title": "Users",
+    "name": "Name",
+    "email": "Email",
+    "roles": "Roles",
+    "verified": "Email verified",
+    "twoFactor": "2FA",
+    "createdAt": "Joined",
+    "sessions": "Signed-in devices",
+    "noSessions": "No active session.",
+    "revokeSessions": "Sign out every device",
+    "deleteConfirm": "Permanently delete {{name}} and all their data?",
+    "rolesSaved": "Roles saved.",
+    "history": "History"
+  },
+  "notes": { "title": "Notes", "noteTitle": "Title", "owner": "Owner", "updatedAt": "Updated" },
+  "audit": {
+    "title": "Audit log",
+    "entityType": "Type",
+    "entity": "Entity",
+    "change": "Change",
+    "author": "Author",
+    "date": "Date",
+    "changed": "Changed fields"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "errors": {
+    "unknown": "Une erreur est survenue. Réessayez.",
+    "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "validation": { "failed": "Certains champs sont invalides." },
+    "request": {
+      "error": "Requête invalide.",
+      "malformed": "Requête invalide.",
+      "method_not_allowed": "Action non autorisée.",
+      "unsupported_media_type": "Format non pris en charge."
+    },
+    "resource": { "not_found": "Introuvable.", "conflict": "Conflit avec l'état actuel." },
+    "server": { "error": "Erreur du serveur. Réessayez plus tard." },
+    "auth": {
+      "unauthenticated": "Veuillez vous connecter.",
+      "forbidden": "Vous n'avez pas accès à cette ressource.",
+      "invalid_credentials": "Email ou mot de passe incorrect.",
+      "token_invalid": "Votre session a expiré. Reconnectez-vous.",
+      "refresh_invalid": "Votre session a expiré. Reconnectez-vous.",
+      "refresh_reused": "Votre session a été fermée par sécurité. Reconnectez-vous.",
+      "session_expired": "Votre session a expiré. Reconnectez-vous.",
+      "session_not_found": "Cet appareil n'est plus connecté.",
+      "challenge_invalid": "La vérification a expiré. Recommencez la connexion.",
+      "two_factor_code_invalid": "Code incorrect.",
+      "two_factor_already_enabled": "La double authentification est déjà activée.",
+      "two_factor_not_pending": "Commencez par activer la double authentification.",
+      "two_factor_not_enabled": "La double authentification n'est pas activée.",
+      "invalid_password": "Mot de passe incorrect.",
+      "reset_token_invalid": "Ce lien de réinitialisation est invalide ou a expiré.",
+      "verification_token_invalid": "Ce lien de vérification est invalide ou a expiré.",
+      "email_already_verified": "Votre adresse email est déjà vérifiée.",
+      "too_many_attempts": "Trop de tentatives. Réessayez dans quelques minutes."
+    },
+    "user": {
+      "not_found": "Utilisateur introuvable.",
+      "last_admin": "Impossible : c'est le dernier administrateur."
+    },
+    "media": {
+      "not_found": "Fichier introuvable.",
+      "unknown_owner_type": "Type de propriétaire inconnu.",
+      "unknown_collection": "Collection inconnue.",
+      "type_not_accepted": "Ce type de fichier n'est pas accepté.",
+      "too_large": "Fichier trop volumineux.",
+      "upload_missing": "Le fichier n'a pas été envoyé.",
+      "upload_mismatch": "Le fichier envoyé ne correspond pas."
+    },
+    "note": { "not_found": "Note introuvable." }
+  },
+  "validation": {
+    "invalid": "Valeur invalide.",
+    "not_blank": "Ce champ est obligatoire.",
+    "not_null": "Ce champ est obligatoire.",
+    "not_empty": "Ce champ est obligatoire.",
+    "email": "Adresse email invalide.",
+    "size": "Longueur invalide.",
+    "pattern": "Format invalide.",
+    "min": "Valeur trop petite.",
+    "max": "Valeur trop grande.",
+    "positive": "La valeur doit être positive.",
+    "range": "Valeur hors limites.",
+    "taken": "Déjà utilisé.",
+    "not_allowed": "Valeur non autorisée.",
+    "type_mismatch": "Type de valeur invalide.",
+    "media": {
+      "type_not_accepted": "Ce type de fichier n'est pas accepté.",
+      "too_large": "Fichier trop volumineux.",
+      "unknown_owner_type": "Type de propriétaire inconnu.",
+      "unknown_collection": "Collection inconnue."
+    }
+  }
+}

@@ -1,0 +1,110 @@
+# Production on a VPS. .github/workflows/deploy.yml builds the images, pushes them to ghcr.io,
+# then runs docker/prod/deploy.sh on the VPS:
+#   IMAGE_TAG=<sha> docker compose -f docker-compose.prod.yml up -d --no-build
+#
+# Files next to this one on the VPS:
+#   .env      compose variables (domains, image, Postgres password): docker/prod/.env.example
+#   api.env   API variables (S3, SMTP, keys...):                    apps/api/.env.example
+#
+# Local build without a registry (troubleshooting):
+#   docker compose -f docker-compose.prod.yml build
+#
+# HTTPS: Caddy gets and renews Let's Encrypt certificates for WEB_DOMAIN and ADMIN_DOMAIN.
+# DNS must point to the VPS and ports 80/443 be open.
+#
+# First administrator:
+#   docker compose -f docker-compose.prod.yml run --rm api --create-admin=you@example.com --name="You"
+#
+# Flyway migrates the database when the API starts. Files go to an external S3 (api.env).
+
+name: app
+
+services:
+  api:
+    build:
+      context: apps/api
+      dockerfile: ../../docker/api/Dockerfile
+    image: ${IMAGE_REGISTRY:-ghcr.io/owner/repo}-api:${IMAGE_TAG:-latest}
+    env_file: api.env
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-app}
+      DB_USER: ${POSTGRES_USER:-app}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      APP_WEB_URL: https://${WEB_DOMAIN:?Set WEB_DOMAIN in .env}
+    restart: unless-stopped
+    # Also in the image; repeated here because some runtimes (Podman) ignore the image's HEALTHCHECK.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          && printf 'GET /actuator/health HTTP/1.0\r\n\r\n' >&3
+          && grep -q '"status":"UP"' <&3
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 4
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+      args: { APP: web }
+    image: ${IMAGE_REGISTRY:-ghcr.io/owner/repo}-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+      args: { APP: admin }
+    image: ${IMAGE_REGISTRY:-ghcr.io/owner/repo}-admin:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+
+  caddy:
+    image: docker.io/library/caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?Set ADMIN_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificates
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_started
+      admin:
+        condition: service_started
+
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

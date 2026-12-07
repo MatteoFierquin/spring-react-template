@@ -1,0 +1,31 @@
+{
+  "name": "spring-react",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web",
+    "apps/admin",
+    "apps/mobile",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:services": "docker compose -f docker-compose.dev-services.yml up -d",
+    "dev:services:down": "docker compose -f docker-compose.dev-services.yml down",
+    "dev:api": "cd apps/api && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "dev:admin": "bun run --cwd apps/admin dev",
+    "dev:mobile": "bun run --cwd apps/mobile start",
+    "admin:create": "sh scripts/create-admin.sh",
+    "api:generate": "cd apps/api && ./mvnw -q test -Dtest=OpenApiExportTest -Dsurefire.failIfNoSpecifiedTests=false && cd ../.. && bun run --cwd packages/api-client generate",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun run --filter '*' test",
+    "build": "bun run --filter './apps/web' --filter './apps/admin' build",
+    "check:api": "cd apps/api && ./mvnw -q spotless:check verify",
+    "check": "bun run check:api && bun run lint && bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
+  }
+}

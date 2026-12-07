@@ -1,0 +1,29 @@
+# Tests: Postgres (and the other services) come from Testcontainers, see TestcontainersConfiguration.
+logging:
+  level:
+    root: WARN
+    dev.template: INFO
+
+app:
+  encryption-key: ZGV2LW9ubHktZW5jcnlwdGlvbi1rZXktMzItYnl0ZXM=
+  rate-limit:
+    policies:
+      # Tests share 127.0.0.1: per-IP limits are raised, per-key limits stay as in prod.
+      login:
+        per-ip: { capacity: 10000, period: 1m }
+      two-factor:
+        per-ip: { capacity: 10000, period: 1m }
+      register:
+        per-ip: { capacity: 10000, period: 1h }
+      password-forgot:
+        per-ip: { capacity: 10000, period: 1h }
+      refresh:
+        per-ip: { capacity: 10000, period: 1m }
+  jobs:
+    mode: sync
+  scheduling:
+    enabled: false
+
+jobrunr:
+  background-job-server:
+    enabled: false
