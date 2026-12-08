@@ -30,7 +30,7 @@ une image de couverture) branché sur les trois fronts.
 
 ```sh
 bun install
-bun run dev:services   # Postgres 16, Garage (S3) et Mailpit
+bun run dev:services   # Postgres 18, Garage (S3) et Mailpit
 bun run dev:api        # http://localhost:8080 (Swagger : /swagger-ui.html)
 bun run dev:web        # http://localhost:5173
 bun run dev:admin      # http://localhost:5174
